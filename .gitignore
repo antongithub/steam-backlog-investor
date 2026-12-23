@@ -25,6 +25,10 @@ replay_pid*
 
 # keys
 .env
+.env.*
+!.env.example
+*.pem
+*.key
 
 # agentic
 settings.local.json

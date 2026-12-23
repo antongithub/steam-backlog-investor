@@ -4,9 +4,11 @@
     "permissions": {
       "defaultMode": "default",
       "deny": [
-        "Read(./.env)", "Read(./.env.*)", "Read(**/*.pem)", "Read(**/*.key)",
-        "Edit(./.env)", "Edit(./.env.*)",
-        "Bash(git push --force *)", "Bash(rm -rf *)", "Bash(sudo *)"],
+        "Read(./.env)", "Read(./.env.*)", "Read(!.env.example)", "Read(**/*.pem)", "Read(**/*.key)",
+        "Edit(./.env)", "Edit(./.env.*)", "Edit(!.env.example)",
+        "Bash(git push *)", "Bash(rm -rf *)", "Bash(sudo *)",
+        "PowerShell(git push *)", "PowerShell(Remove-Item *-Recurse*)", "PowerShell(sudo *)",
+        "PowerShell(Get-Content *.env*)"],
       "allow": ["Bash(npm test *)", "Bash(git diff *)"]
     },
     "sandbox": {
