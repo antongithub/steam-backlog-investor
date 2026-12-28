@@ -32,3 +32,5 @@ replay_pid*
 
 # agentic
 settings.local.json
+4.3-claude-folder/
+.claude/instructions-loaded.jsonl

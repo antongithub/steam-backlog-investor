@@ -5,6 +5,7 @@
       "defaultMode": "default",
       "deny": [
         "Read(./.env)", "Read(./.env.*)", "Read(!.env.example)", "Read(**/*.pem)", "Read(**/*.key)",
+        "Read(**/credentials*)", "Read(~/.ssh/**)",
         "Edit(./.env)", "Edit(./.env.*)", "Edit(!.env.example)",
         "Bash(git push *)", "Bash(rm -rf *)", "Bash(sudo *)",
         "PowerShell(git push *)", "PowerShell(Remove-Item *-Recurse*)", "PowerShell(sudo *)",
