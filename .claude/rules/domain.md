@@ -4,11 +4,11 @@ paths:
   - "src/**/templates/**/*.html"
 ---
 
-# Обмеження домену
+# Domain constraints
 
-- Steam API віддає зіграний час у хвилинах, а не в годинах.
-- Для ігор із 0 годин вартість години не рахується.
-- Steam не віддає ціну покупки: оцінні значення в UI позначаються `≈`.
-- Імпорт працює, лише якщо «Game details» у приватності Steam публічні.
-- Повторний імпорт бібліотеки не створює дублікатів.
-- Endpoint Steam Store `appdetails` неофіційний: відповіді кешуються.
+- The Steam API returns playtime in minutes, not hours.
+- Cost per hour is not calculated for games with 0 hours.
+- Steam does not provide the purchase price: estimated values are marked `≈` in the UI.
+- Import works only if "Game details" in Steam privacy are public.
+- Re-importing the library does not create duplicates.
+- The Steam Store `appdetails` endpoint is unofficial: responses are cached.

@@ -1,4 +1,4 @@
-# Уроки
+# Lessons
 
-- **Помилка:** під час створення `CLAUDE.md` пропущено обмеження про публічні «Game details» у Steam.
-  **Правило:** після стискання опису в `CLAUDE.md` звіряй розділ «Обмеження» пункт за пунктом.
+- **Mistake:** the constraint about public "Game details" in Steam was omitted when `CLAUDE.md` was created.
+  **Rule:** after condensing the description into `CLAUDE.md`, check the "Constraints" section item by item.

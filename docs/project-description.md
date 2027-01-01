@@ -1,92 +1,92 @@
 # Steam Backlog Investor
 
-> Твоя бібліотека Steam як інвестиційний портфель.
+> Your Steam library as an investment portfolio.
 
-## Ідея
+## Idea
 
-Вебзастосунок імпортує бібліотеку Steam і показує її як портфель:
-скільки коштує година гри, які покупки «окупилися», скільки грошей лежить
-в іграх, які я жодного разу не запускав, і що варто пройти наступним.
+A web application imports a Steam library and shows it as a portfolio:
+what an hour of a game costs, which purchases have "paid off", how much money sits
+in games I have never launched, and what is worth playing next.
 
-## Навіщо я це роблю
+## Why I am doing this
 
-1. **Практика agentic engineering.** Це головна мета. Я ставлю задачі, пишу
-   специфікації й перевіряю результат, а код пише агент.
-2. **Знайомий стек.** Я senior Java developer, тому швидко бачу помилки агента
-   і можу зосередитися на процесі, а не на вивченні мови.
-3. **Особистий інтерес.** Проєкт поєднує відеоігри та інвестиції, і я сам
-   ним користуватимуся.
+1. **Practising agentic engineering.** This is the main goal. I set tasks, write
+   specifications and review the results, while an agent writes the code.
+2. **A familiar stack.** I am a senior Java developer, so I spot the agent's mistakes quickly
+   and can focus on the process rather than on learning the language.
+3. **Personal interest.** The project combines video games and investing, and I will
+   use it myself.
 
-Заробіток не є метою проєкту.
+Making money is not a goal of the project.
 
-## Що вміє MVP
+## What the MVP does
 
-- Імпорт бібліотеки за SteamID, повторний імпорт без дублікатів
-- Оцінка вартості гри за поточною ціною в магазині
-- Ручне введення реальної ціни покупки
-- Метрики портфеля
-- Рекомендація «у що пограти наступним»
-- Одна сторінка зі звітом, фільтрами, сортуванням і пошуком
+- Imports a library by SteamID, re-imports without duplicates
+- Estimates a game's value from its current store price
+- Manual entry of the real purchase price
+- Portfolio metrics
+- "What to play next" recommendation
+- One report page with filters, sorting and search
 
-### Метрики
+### Metrics
 
-| Метрика | Формула |
+| Metric | Formula |
 |---|---|
-| Вартість портфеля | сума цін усіх ігор |
-| Вартість години | ціна / зіграні години |
-| Мертвий капітал | сума цін ігор із 0 годин |
-| Частка активних | ігри, де > 2 год / усі ігри |
-| Окупність | вартість години ≤ порогу (типово $1) |
+| Portfolio value | sum of the prices of all games |
+| Cost per hour | price / hours played |
+| Dead capital | sum of the prices of games with 0 hours |
+| Active share | games with > 2 h / all games |
+| Paid off | cost per hour ≤ threshold ($1 by default) |
 
-### Поза межами MVP
+### Out of MVP scope
 
-- Кілька користувачів і вхід через Steam
-- Окремий фронтенд на React
-- Імпорт історії покупок
-- Інші платформи (Epic, GOG, PlayStation)
+- Multiple users and sign-in through Steam
+- A separate React frontend
+- Purchase history import
+- Other platforms (Epic, GOG, PlayStation)
 
-## Стек
+## Stack
 
-| Частина | Технологія |
+| Part | Technology |
 |---|---|
-| Мова | Java 25 (LTS) |
-| Фреймворк | Spring Boot 4.1 |
-| База даних | PostgreSQL + Flyway |
+| Language | Java 25 (LTS) |
+| Framework | Spring Boot 4.1 |
+| Database | PostgreSQL + Flyway |
 | UI | Thymeleaf + HTMX |
-| Тести | JUnit, WireMock, Testcontainers, Playwright |
-| Контроль архітектури | ArchUnit |
-| Збірка | Gradle |
-| Локальний запуск | Docker Compose |
+| Tests | JUnit, WireMock, Testcontainers, Playwright |
+| Architecture enforcement | ArchUnit |
+| Build | Gradle |
+| Local run | Docker Compose |
 
-## Джерела даних
+## Data sources
 
-- **Steam Web API** (`GetOwnedGames`): ігри та зіграний час
-- **Steam Store** (`appdetails`): поточні ціни. Endpoint неофіційний, тому
-  відповіді кешуються
+- **Steam Web API** (`GetOwnedGames`): games and playtime
+- **Steam Store** (`appdetails`): current prices. The endpoint is unofficial, so
+  responses are cached
 
-## Обмеження
+## Constraints
 
-- Steam API не віддає ціну покупки, тому оцінки в UI позначені `≈`
-- «Game details» у налаштуваннях приватності Steam мають бути публічними
-- Steam повертає час у хвилинах, а не в годинах
-- Для ігор із 0 годин вартість години не рахується
-- API-ключ зберігається лише у змінній `STEAM_API_KEY` і не потрапляє
-  в git та логи
+- The Steam API does not provide the purchase price, so estimates are marked `≈` in the UI
+- "Game details" in the Steam privacy settings must be public
+- Steam returns time in minutes, not hours
+- Cost per hour is not calculated for games with 0 hours
+- The API key is stored only in the `STEAM_API_KEY` variable and never ends up
+  in git or logs
 
-## Як я працюю з агентом
+## How I work with the agent
 
-- Не правлю код руками, а уточнюю специфікацію, правила або тести
-- Одна задача дорівнює одному невеликому diff, який я повністю читаю
-- Агент перевіряє себе командою `./gradlew check`
-- Помилки агента й правила, які їх виправили, записую в `LESSONS.md`
+- I don't fix code by hand; I refine the specification, rules or tests instead
+- One task equals one small diff that I read in full
+- The agent checks itself with `./gradlew check`
+- I record the agent's mistakes and the rules that fixed them in `LESSONS.md`
 
-## Критерій готовності
+## Definition of done
 
-Я відкриваю сторінку, бачу актуальні дані своєї бібліотеки й за хвилину
-розумію, у що пограти далі.
+I open the page, see up-to-date data for my library and within a minute
+understand what to play next.
 
-## Після MVP
+## After the MVP
 
-- [ ] **Історія портфеля:** щоденні знімки, графіки, річний звіт
-- [ ] **Радник перед покупкою:** вердикт за посиланням на гру
-- [ ] **MCP-сервер:** доступ до портфеля для AI-агентів
+- [ ] **Portfolio history:** daily snapshots, charts, annual report
+- [ ] **Pre-purchase advisor:** a verdict from a link to a game
+- [ ] **MCP server:** portfolio access for AI agents
