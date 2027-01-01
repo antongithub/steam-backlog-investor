@@ -20,7 +20,7 @@ graph LR
 | BC | What a "game" is | Responsible for | External source |
 |---|---|---|---|
 | `library` | appId, name, minutes | import by SteamID, re-import without duplicates | Steam Web API `GetOwnedGames` |
-| `pricing` | appId, price, time of retrieval | current price, its cache, manual purchase price | Steam Store `appdetails` |
+| `pricing` | appId, store price with time of retrieval, purchase price | current price, its cache, manual purchase price | Steam Store `appdetails` |
 | `portfolio` | value, hours, payback | metrics, report with filters, sorting and search, recommendation | none |
 
 ## Dependency rules
