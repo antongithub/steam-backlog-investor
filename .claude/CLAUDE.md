@@ -2,27 +2,91 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Стан проєкту
+## Project status
 
-Steam Backlog Investor: вебзастосунок, що показує бібліотеку Steam як інвестиційний портфель. Коду й файлів збірки ще немає. Ідея, метрики, межі MVP і обмеження описані в `docs/project-description.md`: прочитай його перед задачею.
+Steam Backlog Investor: a web application that shows a Steam library as an investment portfolio. There is no code or build files yet. The idea, metrics, MVP scope and constraints are described in `docs/project-description.md`: read it before a task.
 
-## Запланований стек
+## Planned stack
 
-Java 25, Spring Boot 4.1, Gradle, PostgreSQL + Flyway, Thymeleaf + HTMX. Тести: JUnit, WireMock, Testcontainers, Playwright; архітектуру контролює ArchUnit. Локальний запуск через Docker Compose.
+Java 25, Spring Boot 4.1, Gradle, PostgreSQL + Flyway, Thymeleaf + HTMX. Tests: JUnit, WireMock, Testcontainers, Playwright; the architecture is enforced by ArchUnit. Local run via Docker Compose.
 
-## Перевірка
+## Verification
 
-`./gradlew check` (запрацює, коли з'явиться Gradle-проєкт). Запускай перед тим, як звітувати про готовність.
+`./gradlew check` (will work once the Gradle project exists). Run it before reporting that the work is done.
 
-## Обмеження домену
+## Domain constraints
 
-Правила даних Steam і метрик для Java-коду та шаблонів: `.claude/rules/domain.md`.
+Rules for Steam data and metrics in Java code and templates: `.claude/rules/domain.md`.
 
-## Безпека
+## Security
 
-- API-ключ береться лише зі змінної `STEAM_API_KEY` і не потрапляє в git та логи.
+- The API key is taken only from the `STEAM_API_KEY` variable and never ends up in git or logs.
 
-## Як працюємо
+## How we work
 
-- Одна задача дорівнює одному невеликому diff, який читається повністю.
-- Свою помилку та правило, яке її виправило, записуй у `LESSONS.md`.
+- One task equals one small diff that can be read in full.
+- Record your mistake and the rule that fixed it in `LESSONS.md`.
+
+## Working principles
+
+### 1. Think Before Coding
+
+**Don't assume. Don't hide confusion. Surface tradeoffs.**
+
+Before implementing:
+
+- State your assumptions explicitly. If uncertain, ask.
+- If multiple interpretations exist, present them - don't pick silently.
+- If a simpler approach exists, say so. Push back when warranted.
+- If something is unclear, stop. Name what's confusing. Ask.
+
+### 2. Simplicity First
+
+**Minimum code that solves the problem. Nothing speculative.**
+
+- No features beyond what was asked.
+- No abstractions for single-use code.
+- No "flexibility" or "configurability" that wasn't requested.
+- No error handling for impossible scenarios.
+- If you write 200 lines and it could be 50, rewrite it.
+
+Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
+
+### 3. Surgical Changes
+
+**Touch only what you must. Clean up only your own mess.**
+
+When editing existing code:
+
+- Don't "improve" adjacent code, comments, or formatting.
+- Don't refactor things that aren't broken.
+- Match existing style, even if you'd do it differently.
+- If you notice unrelated dead code, mention it - don't delete it.
+
+When your changes create orphans:
+
+- Remove imports/variables/functions that YOUR changes made unused.
+- Don't remove pre-existing dead code unless asked.
+
+The test: Every changed line should trace directly to the user's request.
+
+### 4. Goal-Driven Execution
+
+**Define success criteria. Loop until verified.**
+
+Transform tasks into verifiable goals:
+
+- "Add validation" → "Write tests for invalid inputs, then make them pass"
+- "Fix the bug" → "Write a test that reproduces it, then make it pass"
+- "Refactor X" → "Ensure tests pass before and after"
+
+For multi-step tasks, state a brief plan:
+
+```
+1. [Step] → verify: [check]
+2. [Step] → verify: [check]
+3. [Step] → verify: [check]
+```
+
+Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
+
