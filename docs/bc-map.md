@@ -53,7 +53,7 @@ One developer changes all BCs.
 
 | BC | Structure now | Why |
 |---|---|---|
-| library | one flat package | one entity, simple import logic |
+| library | one flat package, Steam client behind an interface | one entity, simple import logic |
 | pricing | one flat package, Steam client behind an interface | two entities, simple logic so far |
 | portfolio | one flat package | no stored entities, only calculations |
 
